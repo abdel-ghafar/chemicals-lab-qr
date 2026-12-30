@@ -29,7 +29,9 @@
     /* ===== بانر الهيدر المطابق للتصميم ===== */
     .hero-banner {
       position: relative;
-      background: radial-gradient(circle at 20% 25%, #0d4a8f 0%, #062a5c 52%, #021430 100%);
+      background:
+      linear-gradient(rgba(2, 20, 48, 0.28), rgba(2, 20, 48, 0.35)),
+      url("header_Background.webp") center / cover no-repeat;
       color: #ffffff;
       padding: 14px 14px 16px;
       overflow: hidden;
@@ -37,14 +39,9 @@
     }
 
     /* خلفية الجزيئات الكيميائية الخفيفة */
-    .hero-bg-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.18;
-    }
+.hero-bg-svg {
+  display: none;
+}
 
     /* الشريط العلوي (شعار الجهة + 3 سطور + الدورق) */
     .top-bar {
@@ -57,23 +54,23 @@
       padding-bottom: 10px;
     }
 
-    .authority-logo {
-      width: 52px;
-      height: 60px;
+   .authority-logo {
+      width: 68px;
+      height: 80px;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 8px;
-      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 2px solid #94a3b8;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 3px;
+      padding: 0;
     }
-    .authority-logo img {
+ .authority-logo img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
     }
 
     .top-titles {
