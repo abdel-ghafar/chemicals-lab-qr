@@ -38,9 +38,9 @@
     }
 
     /* خلفية الجزيئات الكيميائية الخفيفة */
-.hero-bg-svg {
-  display: none;
-}
+    .hero-bg-svg {
+      display: none;
+    }
 
     /* الشريط العلوي (شعار الجهة + 3 سطور + الدورق) */
     .top-bar {
@@ -53,7 +53,7 @@
       padding-bottom: 10px;
     }
 
-   .authority-logo {
+    .authority-logo {
       width: 68px;
       height: 80px;
       flex-shrink: 0;
@@ -66,7 +66,7 @@
       overflow: hidden;
       padding: 0;
     }
- .authority-logo img {
+    .authority-logo img {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -92,7 +92,7 @@
       justify-content: center;
     }
 
-   .wave-divider {
+    .wave-divider {
       display: none;
     }
 
@@ -259,7 +259,7 @@
       border-top: 1px solid #e2e8f0;
     }
 
-  @media (max-width: 400px) {
+    @media (max-width: 400px) {
       .top-titles div { font-size: 12px; }
       .main-title { font-size: 28px; }
       .pill-label { font-size: 12.5px; }
@@ -331,11 +331,7 @@
         const data = await res.json();
 
         if (!data.ok) {
-          app.innerHTML = `<div class="status-box"><h2>تنبيه</h2><p>${escapeHtml(data.error)}</p></div>`;
-          return;
-        }
-
-        document.title = `بطاقة كيماويات - ${data.id}`;
+          app.innerHTML = `<div class="status-box"><h2>تنبيه</h2><p>${escapeHtml(data.error)}</p></div>`; return; }  const skuField = (data.fields \vert{}\vert{} []).find(f => f.label === "كود المادة (SKU)"); const materialCode = (skuField && skuField.value && skuField.value !== "-") ? skuField.value : data.id;  document.title = `بطاقة كيماويات - ${materialCode}`;
 
         const fieldsHtml = (data.fields || []).map(f => `
           <div class="row">
@@ -345,8 +341,8 @@
         `).join("");
 
         const linksHtml = (data.links || []).map(l => l.url
-          ? `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="btn btn-primary">${escapeHtml(l.icon)} ${escapeHtml(l.label)}</a>`
-          : `<div class="btn btn-disabled">${escapeHtml(l.icon)} ${escapeHtml(l.label)} (غير مضاف حالياً)</div>`
+          ? `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="btn btn-primary">${escapeHtml(l.icon)}${escapeHtml(l.label)}</a>`
+          : `<div class="btn btn-disabled">${escapeHtml(l.icon)}${escapeHtml(l.label)} (غير مضاف حالياً)</div>`
         ).join("");
 
         const logoContent = AUTHORITY_LOGO_URL
@@ -380,57 +376,4 @@
 
             <svg class="wave-divider" viewBox="0 0 500 24" preserveAspectRatio="none">
               <path d="M0,16 Q160,2 320,14 T500,8 L500,14 Q320,22 160,10 T0,22 Z" fill="#65d41b"/>
-              <path d="M0,20 Q160,8 320,18 T500,14 L500,24 L0,24 Z" fill="#0ea5e9" opacity="0.45"/>
-            </svg>
-
-            <div class="main-title">سِجلُّ كِيمَاويَّاتِ الْمَعْمَلِ</div>
-
-            <div class="pills-group">
-              <div class="pill-row">
-                <div class="pill-label-wrap">
-                  ${FLASK_ICON_SVG}
-                  <span class="pill-label">اسم المادة :</span>
-                </div>
-                <div class="pill-value" dir="ltr">${escapeHtml(data.nameEn || data.name)}</div>
-              </div>
-
-              <div class="pill-row">
-                <div class="pill-label-wrap">
-                  ${FLASK_ICON_SVG}
-                  <span class="pill-label">كود المادة :</span>
-                </div>
-                <div class="pill-value" dir="ltr">${escapeHtml(data.id)}</div>
-              </div>
-            </div>
-
-            <div class="qm-area">
-              <div class="qm-box" dir="ltr">
-                <div class="qm-title">QM</div>
-                <div class="qm-line"></div>
-                <div class="qm-name">Dr. Ibrahim Hegazy</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="content">${fieldsHtml}</div>
-          ${linksHtml ? `<div class="actions">${linksHtml}</div>` : ""}
-          <div class="footer">تحديث تلقائي مباشر من سجل كيماويات المعمل</div>
-        `;
-      } catch (err) {
-        app.innerHTML = `<div class="status-box"><h2>تعذر الاتصال</h2><p>تأكد من الاتصال بالإنترنت وحاول مرة أخرى.</p></div>`;
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    loadChemical();
-  </script>
-</body>
-</html>
+              <path d="M0,20 Q160,8 320,18 T500,
